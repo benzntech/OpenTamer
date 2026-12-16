@@ -58,6 +58,7 @@ int OpenTamerCopyProcessInfo(int pid, OpenTamerProcessInfo *out_info) {
     out_info->uid = (int)bsdinfo.pbi_uid;
     out_info->gid = (int)bsdinfo.pbi_gid;
     out_info->nice = (int)bsdinfo.pbi_nice;
+    out_info->has_controlling_tty = (current.pbi_flags & PROC_FLAG_CONTROLT) != 0;
     out_info->start_sec = bsdinfo.pbi_start_tvsec;
     out_info->start_usec = bsdinfo.pbi_start_tvusec;
 

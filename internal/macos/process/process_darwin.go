@@ -96,9 +96,10 @@ func copyProcessRef(pid C.int) (core.ProcessRef, error) {
 		ParentPID:      int(info.ppid),
 		UID:            int(info.uid),
 		GID:            int(info.gid),
-		Nice:           int(info.nice),
-		Name:           C.GoString(&info.name[0]),
-		ExecutablePath: C.GoString(&info.path[0]),
+		Nice:              int(info.nice),
+		Name:              C.GoString(&info.name[0]),
+		ExecutablePath:    C.GoString(&info.path[0]),
+		HasControllingTTY: info.has_controlling_tty != 0,
 	}, nil
 }
 

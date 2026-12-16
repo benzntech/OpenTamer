@@ -12,6 +12,7 @@ typedef struct {
     int uid;
     int gid;
     int nice;
+    int has_controlling_tty;
     uint64_t start_sec;
     uint64_t start_usec;
     char name[OPENTAMER_PROCESS_NAME_LENGTH];

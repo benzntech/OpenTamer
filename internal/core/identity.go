@@ -96,6 +96,8 @@ type ProcessRef struct {
 	Name           string    `json:"name,omitempty"`
 	ExecutablePath string    `json:"executablePath,omitempty"`
 	BundleID       string    `json:"bundleID,omitempty"`
+	// A job-control shell treats SIGSTOP as a suspend and keeps the TTY after SIGCONT.
+	HasControllingTTY bool `json:"hasControllingTTY,omitempty"`
 }
 
 func (ref ProcessRef) DisplayName() string {

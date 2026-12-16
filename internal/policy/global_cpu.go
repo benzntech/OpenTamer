@@ -132,7 +132,7 @@ func globalCPUEnabled(p core.GlobalPreferences) bool {
 
 // GlobalCPUProcessSafe checks whether automatic CPU controls may target a process.
 func GlobalCPUProcessSafe(process core.ProcessRef) bool {
-	if process.ID.PID <= 0 || process.ID.StartTime.IsZero() || process.UID != os.Getuid() || process.UID == 0 || !core.NewSafetyPolicy(os.Getpid()).ClassifyProcess(process).CanPause {
+	if process.ID.PID <= 0 || process.ID.StartTime.IsZero() || process.UID != os.Getuid() || process.UID == 0 || process.HasControllingTTY || !core.NewSafetyPolicy(os.Getpid()).ClassifyProcess(process).CanPause {
 		return false
 	}
 	if !filepath.IsAbs(process.ExecutablePath) {

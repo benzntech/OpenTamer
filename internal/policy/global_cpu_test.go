@@ -107,6 +107,7 @@ func TestGlobalCPURejectsUnsafeGroupMembers(t *testing.T) {
 		{"zero PID", func(p *core.ProcessRef) { p.ID.PID = 0 }},
 		{"negative PID", func(p *core.ProcessRef) { p.ID.PID = -1 }},
 		{"root", func(p *core.ProcessRef) { p.UID = 0 }},
+		{"terminal job", func(p *core.ProcessRef) { p.HasControllingTTY = true }},
 		{"other user", func(p *core.ProcessRef) { p.UID = os.Getuid() + 1 }},
 		{"self", func(p *core.ProcessRef) { p.ID.PID = os.Getpid() }},
 		{"system path", func(p *core.ProcessRef) { p.ExecutablePath = "/usr/libexec/Worker" }},
